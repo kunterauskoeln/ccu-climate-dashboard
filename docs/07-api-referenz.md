@@ -164,10 +164,12 @@ außerhalb von 0 bis 72.
   "times": [1791000000.0, 1791000300.0, 1791000600.0],
   "temperature": [21.4, null, 21.6],
   "plan": [21.0, null, 22.0],
-  "valve": [40, null, 55]
+  "valve": [40, null, 55],
+  "setpoint": [21.0, null, 22.0]
 }
 ```
-Parameter `room` (Pflicht) und `hours`. `temperature` und `plan` in °C, `valve` in Prozent.
+Parameter `room` (Pflicht) und `hours`. `temperature`, `plan` und `setpoint` (das Soll des
+Thermostats) in °C, `valve` in Prozent.
 `plan` ist der Wert, den das aktive Profil des Thermostats zu diesem Zeitpunkt vorsah. `null`
 markiert einen fehlenden Wert oder eine Pause der Aufzeichnung. **404** bei unbekanntem Raum,
 **422** bei `hours` außerhalb von 0 bis 72.

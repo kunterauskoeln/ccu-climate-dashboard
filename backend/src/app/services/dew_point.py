@@ -276,21 +276,27 @@ def _loop() -> None:
             cache["at"] = time.monotonic()
         return xmlrpc, cache["map"]
 
-    from . import device_health, ha_publish, room_history, valve_history
+    from . import device_health, ha_publish, plan_watch, room_history, valve_history
 
     rounds = 0
     while True:
         try:
             snap = tick(clients)
-            # every 5th round (5 min): valve and room history, device health
+            # every 5th round (5 min): plan watch, valve and room history, device health
             if rounds % _HEALTH_EVERY == 0:
                 valve_history.record({r.room: r.valve for r in snap.rooms})
+                plans: dict = {}
                 try:
-                    room_history.collect(xmlrpc, clients()[1], snap.rooms)
+                    plans = plan_watch.tick(xmlrpc, clients()[1])
+                except Exception:
+                    log.warning("plan watch round failed", exc_info=True)
+                try:
+                    room_history.collect(snap.rooms, plans)
                 except Exception:
                     log.warning("room history round failed", exc_info=True)
                 try:
-                    device_health.tick(xmlrpc, jsonrpc, clients()[1])
+                    device_health.tick(xmlrpc, jsonrpc, clients()[1],
+                                       plan_stuck=plan_watch.stuck_rooms())
                 except Exception:
                     log.warning("device health round failed", exc_info=True)
             ha_publish.publish(snap, device_health.snapshot())

@@ -4,6 +4,15 @@ Jede abgeschlossene Änderung wird als Git-Tag `v0.N.0` markiert. Den Stand eine
 installierst du mit `./deploy.sh <tag>`; die Liste der Tags mit Kurzbeschreibung zeigt
 `git tag -n1`.
 
+## v0.37.0: Planwächter
+
+- Neuer **Planwächter**: Hält ein Thermostat in Automatik nach einem Wechselpunkt des Plans
+  das Soll des vorherigen Abschnitts fest, schaltet die App ihn einmal auf Manuell und zurück
+  auf Automatik. Hilft das nicht, warnt sie „folgt nicht dem Plan“ (Banner, Raumkachel,
+  Geräte, Home Assistant). Abschaltbar mit `PLAN_WATCH_CORRECT=0`, Wartezeit
+  `PLAN_WATCH_GRACE_MINUTES` (15).
+- **Raumverlauf** zeigt zusätzlich das **Soll** des Thermostats als gestrichelte Linie.
+
 ## v0.36.2: Grafiken ohne Glanz
 
 - Ventil- und Raumverlauf: Die Karte mit der Grafik bekommt keinen Glanz mehr. Der Reflex lag

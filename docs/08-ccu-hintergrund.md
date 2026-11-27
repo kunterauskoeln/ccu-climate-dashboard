@@ -106,6 +106,16 @@ der Thermostat lief mit einem alten Plan. Prüfen: alle MASTER-Werte, die keine 
 Beheben: den Wert per `Interface.putParamset` mit `type: "double"` neu schreiben, danach
 holte sich der Thermostat binnen zwei Minuten alles ab.
 
+### Thermostat hält das alte Soll
+
+Zweimal beobachtet (Esszimmer 2026-11-01, Wohnzimmer 2026-11-27), beide Male kurz nach einer
+Planänderung: Der Thermostat stand auf Automatik, die CCU hatte den neuen Plan, nichts war
+ausstehend, und trotzdem behielt er über den nächsten Wechselpunkt hinaus das Soll des
+vorherigen Abschnitts. Manuell und zurück auf Automatik ließ ihn sofort den Planwert
+übernehmen. Die Ursache im Gerät ist unbekannt. Der Planwächter (`plan_watch.py`) erkennt
+genau dieses Muster (Soll gleich dem Wert des vorherigen Abschnitts, mindestens 15 Minuten
+nach dem Wechselpunkt) und schaltet einmal je Abschnitt Manuell → Automatik.
+
 ### Heizgruppe
 
 Jeder Raum hat in der CCU zusätzlich eine **Heizgruppe** (`VirtualDevices`, `INT000000x`).

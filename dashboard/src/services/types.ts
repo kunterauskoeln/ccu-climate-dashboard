@@ -206,6 +206,7 @@ export interface DeviceHealthState {
   config_pending: boolean; // CCU still has settings to hand over (briefly normal after a write)
   config_pending_since?: number | null; // epoch s, first seen pending
   config_stuck?: boolean; // pending longer than the warn limit (30 min)
+  plan_stuck?: boolean; // automatic mode, but still the previous block's setpoint
 }
 
 export interface DeviceHealth {
@@ -235,6 +236,7 @@ export interface RoomHistory {
   temperature: (number | null)[]; // °C; null: missing or recording paused
   plan: (number | null)[]; // °C
   valve: (number | null)[]; // percent
+  setpoint: (number | null)[]; // °C, what the thermostat holds
 }
 
 /** Valve history (GET /system/valve-history): one column per room, percent. */

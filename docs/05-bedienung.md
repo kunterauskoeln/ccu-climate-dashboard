@@ -299,6 +299,14 @@ Raumkachel in der Übersicht und die Profilseite des Raums warnen zusätzlich. A
 Thermostat kurz die Systemtaste drücken. Hilft das nicht, steckt oft ein ungültiger Wert in
 den Einstellungen ([CCU-Hintergrund 8.4](08-ccu-hintergrund.md#84-wochenprofile)).
 
+**Folgt nicht dem Plan.** Steht ein Raum auf Automatik, hält der Thermostat aber über einen
+Wechselpunkt des Plans hinaus (mindestens 15 Minuten) genau das Soll des vorherigen Abschnitts,
+schaltet die App ihn einmal auf Manuell und sofort zurück auf Automatik. Danach übernimmt er
+normalerweise den Planwert. Hilft das nicht, erscheint der Hinweis „folgt nicht dem Plan
+(Soll … statt … °C)“ im Banner, auf der Raumkachel, bei den Geräten und in Home Assistant, und
+die App versucht es in diesem Abschnitt kein zweites Mal. Von Hand am Thermostat eingestellte
+Werte, Boost, ein offenes Fenster und laufende Übertragungen lässt der Wächter in Ruhe.
+
 - Oben auf der Seite stehen die Hinweise und die Funkauslastung; jede Kachel zeigt
   Batteriespannung und Signal, ein Problem in Rot mit gelbem Rand.
 - Gibt es Hinweise, erscheint auf jeder Seite ein gelber Balken („Geräte: Bad: Batterie
@@ -494,6 +502,9 @@ zu hohe Solltemperatur oder einen schwachen Heizkreis).
 
 - **Plan** (Stufenlinie): was das zu diesem Zeitpunkt aktive Profil vorsah, linke Achse. Von
   Hand gesetzte Werte erscheinen hier nicht.
+- **Soll** (gestrichelt): was der Thermostat tatsächlich einstellte, linke Achse. Es liegt
+  meist auf dem Plan; daneben nur nach einer Änderung von Hand oder wenn der Thermostat nicht
+  umgeschaltet hat (siehe „Folgt nicht dem Plan“).
 - **Temperatur** (Linie): die gemessene Raumtemperatur, linke Achse.
 - **Ventil** (Stufenlinie): die Öffnung von 0 bis 100 %, rechte Achse. Bei mehreren Heizkreisen ist
   es der Mittelwert.

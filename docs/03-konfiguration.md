@@ -35,6 +35,8 @@ docker compose up -d --force-recreate backend
 | `DUTY_CYCLE_WARN` | nein | Funkauslastung der CCU (%), ab der die App einen Hinweis zeigt. Standard `60` | `60` |
 | `DUTY_CYCLE_LIMIT` | nein | Funkauslastung (%), ab der Profilübertragungen anhalten. Standard `70` | `70` |
 | `CONFIG_PENDING_WARN_MINUTES` | nein | So viele Minuten darf „Konfiguration ausstehend“ an einem Gerät bestehen, bevor die App warnt. Standard `30` | `30` |
+| `PLAN_WATCH_CORRECT` | nein | `0` schaltet die automatische Korrektur des Planwächters ab (er warnt dann nur). Standard an | `1` |
+| `PLAN_WATCH_GRACE_MINUTES` | nein | So viele Minuten nach einem Wechselpunkt im Plan darf ein Thermostat in Automatik noch das alte Soll halten, bevor der Planwächter eingreift. Standard `15` | `15` |
 | `HA_DISCOVERY` | nein | `0` schaltet die Veröffentlichung für Home Assistant ab (3.7). Standard an, sobald MQTT eingerichtet ist | `1` |
 | `HA_DISCOVERY_PREFIX` | nein | Discovery-Präfix von Home Assistant. Standard `homeassistant` | `homeassistant` |
 | `MQTT_BASE_TOPIC` | nein | Themen, unter denen die App veröffentlicht (`…/state`, `…/status`). Standard `ccu-dashboard` | `ccu-dashboard` |

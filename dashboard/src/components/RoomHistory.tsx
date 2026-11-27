@@ -74,6 +74,20 @@ export default function RoomHistory() {
         spanGaps: false,
       },
       {
+        // what the thermostat actually holds: a neutral dashed line over the plan,
+        // apart from it only after a hand change or when the device did not switch
+        label: "Soll",
+        data: data?.setpoint ?? [],
+        yAxisID: "temperature",
+        borderColor: colors.text,
+        backgroundColor: colors.text,
+        borderWidth: 1.5,
+        borderDash: [5, 4],
+        pointRadius: isolatedPointRadius,
+        stepped: true as const,
+        spanGaps: false,
+      },
+      {
         label: "Temperatur",
         data: data?.temperature ?? [],
         yAxisID: "temperature",
@@ -201,10 +215,11 @@ export default function RoomHistory() {
         </div>
 
         <div className="room-subtitle">
-          Plan und Temperatur gehören zur linken Achse, die Ventilöffnung zur rechten. Alle 5
-          Minuten aufgezeichnet, bis zu 3 Tage. Der Plan zeigt, was das zu diesem Zeitpunkt aktive
-          Profil vorsah; von Hand gesetzte Werte erscheinen nicht. Lücken bedeuten, dass die App in
-          dieser Zeit nicht lief.
+          Plan, Soll und Temperatur gehören zur linken Achse, die Ventilöffnung zur rechten. Alle
+          5 Minuten aufgezeichnet, bis zu 3 Tage. Der Plan zeigt, was das zu diesem Zeitpunkt
+          aktive Profil vorsah, das Soll (gestrichelt), was der Thermostat tatsächlich einstellte;
+          es weicht nur nach einer Änderung von Hand ab oder wenn der Thermostat nicht umschaltet.
+          Lücken bedeuten, dass die App in dieser Zeit nicht lief.
         </div>
       </div>
     </div>

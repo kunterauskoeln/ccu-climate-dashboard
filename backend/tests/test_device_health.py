@@ -135,3 +135,12 @@ def test_duty_cycle_error_does_not_raise():
         def call(self, method, params=None):
             raise CcuError("too many sessions")
     assert dh.read_ccu_duty_cycle(J()) is None
+
+
+def test_a_room_that_does_not_follow_its_plan_is_a_problem():
+    xmlrpc = FakeXmlRpc({("WTH_BAD:0", "VALUES"): WTH, ("WTH_FLUR:0", "VALUES"): WTH,
+                         ("FALMOT1:0", "VALUES"): ACTOR})
+    snap = dh.tick(xmlrpc, FakeJsonRpc(), device_map(), now=1.0, plan_stuck={"Bad": (20.0, 25.0)})
+    bad = next(d for d in snap.devices if d.name == "Bad")
+    assert bad.plan_stuck and snap.level == "warnung"
+    assert "Bad: folgt nicht dem Plan (Soll 20,0 statt 25,0 °C)" in snap.problems

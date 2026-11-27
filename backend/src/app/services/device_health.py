@@ -69,6 +69,8 @@ class DeviceState:
     # longer than pending_warn_minutes(): settings the CCU cannot hand over
     config_pending_since: float | None = None
     config_stuck: bool = False
+    # automatic mode, but still the previous block's setpoint (see plan_watch)
+    plan_stuck: bool = False
 
 
 @dataclass
@@ -126,8 +128,11 @@ def _duration(seconds: float) -> str:
     return f"{hours // 24} Tagen"
 
 
-def evaluate(now: float, devices: list[DeviceState], ccu_duty: int | None) -> Snapshot:
+def evaluate(now: float, devices: list[DeviceState], ccu_duty: int | None,
+             plan_stuck: dict[str, tuple[float, float]] | None = None) -> Snapshot:
+    """*plan_stuck*: room -> (setpoint, plan) from :func:`plan_watch.stuck_rooms`."""
     problems: list[str] = []
+    plan_stuck = plan_stuck or {}
     for d in devices:
         d.config_stuck = (
             d.config_pending and d.config_pending_since is not None
@@ -145,6 +150,11 @@ def evaluate(now: float, devices: list[DeviceState], ccu_duty: int | None) -> Sn
         if d.config_stuck and d.config_pending_since is not None:
             problems.append(f"{d.name}: Einstellungen seit "
                             f"{_duration(now - d.config_pending_since)} nicht übertragen")
+        if d.kind == "thermostat" and d.name in plan_stuck:
+            d.plan_stuck = True
+            setpoint, plan = plan_stuck[d.name]
+            problems.append(f"{d.name}: folgt nicht dem Plan (Soll {_de(setpoint)} statt "
+                            f"{_de(plan)} °C)")
     if ccu_duty is not None and ccu_duty >= duty_warn():
         problems.append(f"CCU-Funkauslastung {ccu_duty} %")
     if problems:
@@ -155,7 +165,8 @@ def evaluate(now: float, devices: list[DeviceState], ccu_duty: int | None) -> Sn
                     message=message, problems=problems, devices=devices)
 
 
-def tick(xmlrpc, jsonrpc, device_map: DeviceMap, now: float | None = None) -> Snapshot:
+def tick(xmlrpc, jsonrpc, device_map: DeviceMap, now: float | None = None,
+         plan_stuck: dict[str, tuple[float, float]] | None = None) -> Snapshot:
     global _snapshot
     devices = [_read_device(xmlrpc, name, device_map.room(name).wth_address, "thermostat")
                for name in device_map.room_names]
@@ -171,7 +182,7 @@ def tick(xmlrpc, jsonrpc, device_map: DeviceMap, now: float | None = None) -> Sn
             else:
                 d.config_pending_since = _pending_since.get(d.address)
                 d.config_pending = d.config_pending_since is not None
-    snap = evaluate(now, devices, read_ccu_duty_cycle(jsonrpc))
+    snap = evaluate(now, devices, read_ccu_duty_cycle(jsonrpc), plan_stuck)
     with _lock:
         _snapshot = snap
     return snap

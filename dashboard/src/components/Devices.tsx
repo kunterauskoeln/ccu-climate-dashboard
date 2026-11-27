@@ -21,6 +21,7 @@ function healthProblems(h: DeviceHealthState): string[] {
   if (h.low_battery) out.push("Batterie schwach");
   if (h.duty_cycle) out.push("Funk-Limit erreicht");
   if (h.config_stuck) out.push("Einstellungen werden nicht übertragen");
+  if (h.plan_stuck) out.push("folgt nicht dem Plan");
   return out;
 }
 

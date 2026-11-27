@@ -15,3 +15,11 @@ export function useStuckRooms(): Set<string> {
   const devices = Array.isArray(data?.devices) ? data.devices : [];
   return new Set(devices.filter((d) => d.kind === "thermostat" && d.config_stuck).map((d) => d.name));
 }
+
+/** Rooms whose thermostat, in automatic mode, kept the previous block's setpoint
+ * and did not take the plan even after the app switched it manual -> automatic. */
+export function usePlanStuckRooms(): Set<string> {
+  const { data } = useDeviceHealth();
+  const devices = Array.isArray(data?.devices) ? data.devices : [];
+  return new Set(devices.filter((d) => d.kind === "thermostat" && d.plan_stuck).map((d) => d.name));
+}

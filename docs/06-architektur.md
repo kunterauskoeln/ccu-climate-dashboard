@@ -41,7 +41,8 @@ ccu/
 │   │       ├── apartment.py          Mehrere Räume auf Profile umschalten (Wohnung, Abwesenheit)
 │   │       ├── absence.py            Abwesenheit: Phasen, gemerkte Profile, Hintergrund-Timer
 │   │       ├── valve_history.py      Ventilstellungen alle 5 Minuten, 72 h (Ventilverlauf)
-│   │       ├── room_history.py       Temperatur, Plan, Ventil je Raum, 72 h (Raumverlauf)
+│   │       ├── room_history.py       Temperatur, Plan, Ventil, Soll je Raum, 72 h (Raumverlauf)
+│   │       ├── plan_watch.py         Planwächter: hängt ein Thermostat am alten Soll, Manuell -> Automatik
 │   │       └── event_bus.py          Vorbereitet für Live-Ereignisse (nicht aktiv)
 │   └── tests/                  Automatische Tests (pytest)
 └── dashboard/

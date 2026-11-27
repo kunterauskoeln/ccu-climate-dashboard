@@ -1261,9 +1261,10 @@ def test_room_history_endpoint(client):
     import time
 
     from app.services import room_history
-    room_history.record({"Wohnzimmer": (22.0, 21.0, 0.5)}, now=time.time() - 600)
+    room_history.record({"Wohnzimmer": (22.0, 21.0, 0.5, 20.0)}, now=time.time() - 600)
     body = client.get("/system/room-history", params={"room": "Wohnzimmer"}).json()
     assert body["temperature"] == [22.0] and body["plan"] == [21.0] and body["valve"] == [50]
+    assert body["setpoint"] == [20.0]
     assert client.get("/system/room-history",
                       params={"room": "Wohnzimmer", "hours": 100}).status_code == 422
     assert client.get("/system/room-history", params={"room": "Keller"}).status_code == 404
